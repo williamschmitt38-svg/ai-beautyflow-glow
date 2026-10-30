@@ -166,12 +166,21 @@ function AgForm({ initial, dia, clientes, servicos, profs, onSubmit, loading }:
         <Select value={watch("servico_id") ?? ""} onValueChange={(v) => {
           setValue("servico_id", v);
           const s = servicos.find((x) => x.id === v);
-          if (s) { setValue("servico_nome", s.nome); setValue("duracao_minutos", s.duracao_minutos); setValue("valor", Number(s.valor)); }
+          if (s) { setValue("servico_nome", s.nome, { shouldValidate: true }); setValue("duracao_minutos", s.duracao_minutos); setValue("valor", Number(s.valor)); }
         }}>
-          <SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger>
-          <SelectContent>{servicos.map((s) => <SelectItem key={s.id} value={s.id}>{s.nome} ({s.duracao_minutos}min · R$ {Number(s.valor).toFixed(2)})</SelectItem>)}</SelectContent>
+          <SelectTrigger><SelectValue placeholder="Selecione o serviço cadastrado" /></SelectTrigger>
+          <SelectContent>
+            {Object.entries(servicos.reduce((g: Record<string, any[]>, s) => { const c = s.servico_categoria?.nome ?? "Sem categoria"; (g[c] ||= []).push(s); return g; }, {}))
+              .sort(([a], [b]) => a.localeCompare(b))
+              .map(([cat, list]) => (
+                <SelectGroup key={cat}>
+                  <SelectLabel>{cat}</SelectLabel>
+                  {list.map((s) => <SelectItem key={s.id} value={s.id}>{s.nome} ({s.duracao_minutos}min · R$ {Number(s.valor).toFixed(2)})</SelectItem>)}
+                </SelectGroup>
+              ))}
+          </SelectContent>
         </Select>
-        <Input placeholder="ou digite o nome" {...register("servico_nome")} />
+        {errors.servico_nome && <p className="text-xs text-destructive">Selecione um serviço</p>}
       </div>
       <div className="space-y-2"><Label>Profissional</Label>
         <Select value={watch("profissional_id") ?? ""} onValueChange={(v) => {
@@ -185,7 +194,7 @@ function AgForm({ initial, dia, clientes, servicos, profs, onSubmit, loading }:
       <div className="grid grid-cols-3 gap-3">
         <div className="space-y-2"><Label>Data</Label><Input type="date" {...register("data")} /></div>
         <div className="space-y-2"><Label>Hora</Label><Input type="time" {...register("hora")} /></div>
-        <div className="space-y-2"><Label>Duração (min)</Label><Input type="number" {...register("duracao_minutos")} /></div>
+        <div className="space-y-2"><Label>Duração (min)</Label><Input type="number" readOnly className="bg-muted" {...register("duracao_minutos")} /></div>
       </div>
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-2"><Label>Valor</Label><Input type="number" step="0.01" {...register("valor")} /></div>
