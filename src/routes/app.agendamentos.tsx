@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 
 export const Route = createFileRoute("/app/agendamentos")({ head: () => pageHead("Agendamentos", "Agendamentos: gestão de salões de beleza no GlowVitta."), component: Agendamentos });
@@ -28,7 +28,7 @@ const PAGAMENTOS = ["Pix", "Cartao", "Dinheiro", "Transferencia", "Pacote"] as c
 const schema = z.object({
   cliente_id: z.string().uuid().optional(),
   cliente_nome: z.string().min(1),
-  servico_id: z.string().uuid().optional(),
+  servico_id: z.string().uuid({ message: "Selecione um serviço" }),
   servico_nome: z.string().min(1),
   profissional_id: z.string().uuid().optional(),
   profissional_nome: z.string().optional(),
@@ -72,7 +72,7 @@ function Agendamentos() {
   });
   const { data: servicos } = useQuery({
     queryKey: ["servicos-list", salaoId], enabled: !!salaoId,
-    queryFn: async () => (await supabase.from("servico").select("*").eq("company_id", salaoId!).eq("ativo", true)).data ?? [],
+    queryFn: async () => (await supabase.from("servico").select("*, servico_categoria(nome)").eq("company_id", salaoId!).eq("ativo", true).order("nome")).data ?? [],
   });
   const { data: profs } = useQuery({
     queryKey: ["profs-list", salaoId], enabled: !!salaoId,
@@ -87,7 +87,7 @@ function Agendamentos() {
         : await supabase.from("agendamento").insert(payload);
       if (res.error) throw res.error;
     },
-    onSuccess: () => { toast.success("Agendamento salvo"); qc.invalidateQueries({ queryKey: ["agendamentos"] }); setOpen(false); setEditing(null); },
+    onSuccess: () => { toast.success("Agendamento salvo"); qc.invalidateQueries({ queryKey: ["agendamentos"] }); qc.invalidateQueries({ queryKey: ["agend-concluidos"] }); setOpen(false); setEditing(null); },
     onError: (e: any) => toast.error(e.message),
   });
 
@@ -166,12 +166,21 @@ function AgForm({ initial, dia, clientes, servicos, profs, onSubmit, loading }:
         <Select value={watch("servico_id") ?? ""} onValueChange={(v) => {
           setValue("servico_id", v);
           const s = servicos.find((x) => x.id === v);
-          if (s) { setValue("servico_nome", s.nome); setValue("duracao_minutos", s.duracao_minutos); setValue("valor", Number(s.valor)); }
+          if (s) { setValue("servico_nome", s.nome, { shouldValidate: true }); setValue("duracao_minutos", s.duracao_minutos); setValue("valor", Number(s.valor)); }
         }}>
-          <SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger>
-          <SelectContent>{servicos.map((s) => <SelectItem key={s.id} value={s.id}>{s.nome} ({s.duracao_minutos}min · R$ {Number(s.valor).toFixed(2)})</SelectItem>)}</SelectContent>
+          <SelectTrigger><SelectValue placeholder="Selecione o serviço cadastrado" /></SelectTrigger>
+          <SelectContent>
+            {Object.entries(servicos.reduce((g: Record<string, any[]>, s) => { const c = s.servico_categoria?.nome ?? "Sem categoria"; (g[c] ||= []).push(s); return g; }, {}))
+              .sort(([a], [b]) => a.localeCompare(b))
+              .map(([cat, list]) => (
+                <SelectGroup key={cat}>
+                  <SelectLabel>{cat}</SelectLabel>
+                  {list.map((s) => <SelectItem key={s.id} value={s.id}>{s.nome} ({s.duracao_minutos}min · R$ {Number(s.valor).toFixed(2)})</SelectItem>)}
+                </SelectGroup>
+              ))}
+          </SelectContent>
         </Select>
-        <Input placeholder="ou digite o nome" {...register("servico_nome")} />
+        {errors.servico_nome && <p className="text-xs text-destructive">Selecione um serviço</p>}
       </div>
       <div className="space-y-2"><Label>Profissional</Label>
         <Select value={watch("profissional_id") ?? ""} onValueChange={(v) => {
@@ -185,10 +194,10 @@ function AgForm({ initial, dia, clientes, servicos, profs, onSubmit, loading }:
       <div className="grid grid-cols-3 gap-3">
         <div className="space-y-2"><Label>Data</Label><Input type="date" {...register("data")} /></div>
         <div className="space-y-2"><Label>Hora</Label><Input type="time" {...register("hora")} /></div>
-        <div className="space-y-2"><Label>Duração (min)</Label><Input type="number" {...register("duracao_minutos")} /></div>
+        <div className="space-y-2"><Label>Duração (min)</Label><Input type="number" readOnly className="bg-muted" {...register("duracao_minutos")} /></div>
       </div>
       <div className="grid grid-cols-2 gap-3">
-        <div className="space-y-2"><Label>Valor</Label><Input type="number" step="0.01" {...register("valor")} /></div>
+        <div className="space-y-2"><Label>Valor (R$)</Label><Input type="number" step="0.01" readOnly className="bg-muted" {...register("valor")} /></div>
         <div className="space-y-2"><Label>Status</Label>
           <Select value={watch("status")} onValueChange={(v) => setValue("status", v as any)}>
             <SelectTrigger><SelectValue /></SelectTrigger>
