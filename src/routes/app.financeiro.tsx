@@ -57,7 +57,18 @@ function Financeiro() {
     queryFn: async () => (await supabase.from("lancamento").select("*").eq("company_id", salaoId!).gte("data", mStart).lte("data", mEnd).order("data", { ascending: false })).data ?? [],
   });
 
-  const receitas = (lancamentos ?? []).filter((l: any) => l.tipo === "receita").reduce((a: number, l: any) => a + Number(l.valor), 0);
+  const { data: concluidos } = useQuery({
+    queryKey: ["agend-concluidos", salaoId, mStart, mEnd],
+    enabled: !!salaoId,
+    queryFn: async () => (await supabase.from("agendamento").select("id, data, cliente_nome, servico_nome, valor, forma_pagamento, servico:servico_id(servico_categoria(nome))").eq("company_id", salaoId!).eq("status", "concluido").gte("data", mStart).lte("data", mEnd)).data ?? [],
+  });
+  const vinculados = new Set((lancamentos ?? []).map((l: any) => l.agendamento_id).filter(Boolean));
+  const linhasAtend = (concluidos ?? []).filter((a: any) => !vinculados.has(a.id)).map((a: any) => ({
+    id: `ag-${a.id}`, virtual: true, tipo: "receita", data: a.data, valor: Number(a.valor || 0),
+    descricao: `Atendimento: ${a.servico_nome} · ${a.cliente_nome}`, categoria: a.servico?.servico_categoria?.nome ?? "Atendimento",
+  }));
+  const linhas = [...(lancamentos ?? []), ...linhasAtend].sort((a: any, b: any) => (a.data < b.data ? 1 : -1));
+  const receitas = linhas.filter((l: any) => l.tipo === "receita").reduce((a: number, l: any) => a + Number(l.valor), 0);
   const despesas = (lancamentos ?? []).filter((l: any) => l.tipo === "despesa").reduce((a: number, l: any) => a + Number(l.valor), 0);
 
   const save = useMutation({

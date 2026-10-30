@@ -87,7 +87,7 @@ function Agendamentos() {
         : await supabase.from("agendamento").insert(payload);
       if (res.error) throw res.error;
     },
-    onSuccess: () => { toast.success("Agendamento salvo"); qc.invalidateQueries({ queryKey: ["agendamentos"] }); setOpen(false); setEditing(null); },
+    onSuccess: () => { toast.success("Agendamento salvo"); qc.invalidateQueries({ queryKey: ["agendamentos"] }); qc.invalidateQueries({ queryKey: ["agend-concluidos"] }); setOpen(false); setEditing(null); },
     onError: (e: any) => toast.error(e.message),
   });
 
