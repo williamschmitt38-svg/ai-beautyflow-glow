@@ -23,6 +23,7 @@ export type Database = {
           motivo: string | null
           profissional_id: string | null
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -79,6 +80,7 @@ export type Database = {
           updated_at: string
           valor: number | null
         }
+        ComputedFields: never
         Insert: {
           cliente_id?: string | null
           cliente_nome: string
@@ -167,17 +169,18 @@ export type Database = {
           created_at: string
           id: string
           is_singleton: boolean
-          super_admin_emails: Json
-          system_settings: Json
+          super_admin_emails: NonNullable<Json>
+          system_settings: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           app_name?: string
           created_at?: string
           id?: string
           is_singleton?: boolean
-          super_admin_emails?: Json
-          system_settings?: Json
+          super_admin_emails?: NonNullable<Json>
+          system_settings?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -185,8 +188,8 @@ export type Database = {
           created_at?: string
           id?: string
           is_singleton?: boolean
-          super_admin_emails?: Json
-          system_settings?: Json
+          super_admin_emails?: NonNullable<Json>
+          system_settings?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -195,16 +198,17 @@ export type Database = {
         Row: {
           action: string
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           id: string
           super_admin_email: string | null
           super_admin_id: string
           target_salao_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           super_admin_email?: string | null
           super_admin_id: string
@@ -213,7 +217,7 @@ export type Database = {
         Update: {
           action?: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           super_admin_email?: string | null
           super_admin_id?: string
@@ -234,6 +238,7 @@ export type Database = {
           telefone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           company_id: string
@@ -282,6 +287,7 @@ export type Database = {
           updated_at: string
           valor: number
         }
+        ComputedFields: never
         Insert: {
           agendamento_id?: string | null
           categoria?: string | null
@@ -318,6 +324,7 @@ export type Database = {
           contatado_em: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           chave: string
           cliente_id: string
@@ -363,6 +370,7 @@ export type Database = {
           validade_dias: number
           valor: number
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           company_id: string
@@ -416,6 +424,7 @@ export type Database = {
           updated_at: string
           valor_pago: number | null
         }
+        ComputedFields: never
         Insert: {
           cliente_id: string
           cliente_nome?: string | null
@@ -490,6 +499,7 @@ export type Database = {
           updated_at: string
           usa_horario_salao: boolean
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           company_id: string
@@ -561,6 +571,7 @@ export type Database = {
           webhook_url: string | null
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_email: string
           cnpj?: string | null
@@ -624,6 +635,7 @@ export type Database = {
           stripe_subscription_id: string | null
           synced_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           salao_id: string
@@ -663,6 +675,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           created_at?: string
@@ -713,6 +726,7 @@ export type Database = {
           updated_at: string
           valor: number
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           categoria?:
@@ -767,6 +781,7 @@ export type Database = {
           id: string
           nome: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -797,6 +812,7 @@ export type Database = {
           salao_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -818,9 +834,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      admin_exists: { Args: never; Returns: boolean }
-      claim_super_admin_if_empty: { Args: never; Returns: boolean }
-      current_salao_id: { Args: never; Returns: string }
+      admin_exists: { Args: Record<PropertyKey, never>; Returns: boolean }
+      claim_super_admin_if_empty: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      current_salao_id: { Args: Record<PropertyKey, never>; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -836,9 +855,12 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_admin: { Args: never; Returns: boolean }
-      is_super_admin: { Args: never; Returns: boolean }
-      super_admin_claim_available: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_super_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      super_admin_claim_available: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
     }
     Enums: {
       agendamento_status_enum:
