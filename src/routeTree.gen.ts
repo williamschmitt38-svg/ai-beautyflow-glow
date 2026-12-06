@@ -27,6 +27,7 @@ import { Route as AppPacotesRouteImport } from './routes/app.pacotes'
 import { Route as AppPacotesClientesRouteImport } from './routes/app.pacotes-clientes'
 import { Route as AppProfissionaisRouteImport } from './routes/app.profissionais'
 import { Route as AppRelatoriosRouteImport } from './routes/app.relatorios'
+import { Route as AppSecretariaIaRouteImport } from './routes/app.secretaria-ia'
 import { Route as AppServicosRouteImport } from './routes/app.servicos'
 import { Route as DemoAgendamentosRouteImport } from './routes/demo.agendamentos'
 import { Route as DemoAiGrowthRouteImport } from './routes/demo.ai-growth'
@@ -134,6 +135,11 @@ const AppRelatoriosRoute = AppRelatoriosRouteImport.update({
   path: '/relatorios',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSecretariaIaRoute = AppSecretariaIaRouteImport.update({
+  id: '/secretaria-ia',
+  path: '/secretaria-ia',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppServicosRoute = AppServicosRouteImport.update({
   id: '/servicos',
   path: '/servicos',
@@ -234,6 +240,7 @@ export interface FileRoutesByFullPath {
   '/app/pacotes-clientes': typeof AppPacotesClientesRoute
   '/app/profissionais': typeof AppProfissionaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
+  '/app/secretaria-ia': typeof AppSecretariaIaRoute
   '/app/servicos': typeof AppServicosRoute
   '/demo/agendamentos': typeof DemoAgendamentosRoute
   '/demo/ai-growth': typeof DemoAiGrowthRoute
@@ -269,6 +276,7 @@ export interface FileRoutesByTo {
   '/app/pacotes-clientes': typeof AppPacotesClientesRoute
   '/app/profissionais': typeof AppProfissionaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
+  '/app/secretaria-ia': typeof AppSecretariaIaRoute
   '/app/servicos': typeof AppServicosRoute
   '/demo/agendamentos': typeof DemoAgendamentosRoute
   '/demo/ai-growth': typeof DemoAiGrowthRoute
@@ -306,6 +314,7 @@ export interface FileRoutesById {
   '/app/pacotes-clientes': typeof AppPacotesClientesRoute
   '/app/profissionais': typeof AppProfissionaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
+  '/app/secretaria-ia': typeof AppSecretariaIaRoute
   '/app/servicos': typeof AppServicosRoute
   '/demo/agendamentos': typeof DemoAgendamentosRoute
   '/demo/ai-growth': typeof DemoAiGrowthRoute
@@ -344,6 +353,7 @@ export interface FileRouteTypes {
     | '/app/pacotes-clientes'
     | '/app/profissionais'
     | '/app/relatorios'
+    | '/app/secretaria-ia'
     | '/app/servicos'
     | '/demo/agendamentos'
     | '/demo/ai-growth'
@@ -379,6 +389,7 @@ export interface FileRouteTypes {
     | '/app/pacotes-clientes'
     | '/app/profissionais'
     | '/app/relatorios'
+    | '/app/secretaria-ia'
     | '/app/servicos'
     | '/demo/agendamentos'
     | '/demo/ai-growth'
@@ -415,6 +426,7 @@ export interface FileRouteTypes {
     | '/app/pacotes-clientes'
     | '/app/profissionais'
     | '/app/relatorios'
+    | '/app/secretaria-ia'
     | '/app/servicos'
     | '/demo/agendamentos'
     | '/demo/ai-growth'
@@ -571,6 +583,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRelatoriosRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/secretaria-ia': {
+      id: '/app/secretaria-ia'
+      path: '/secretaria-ia'
+      fullPath: '/app/secretaria-ia'
+      preLoaderRoute: typeof AppSecretariaIaRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/servicos': {
       id: '/app/servicos'
       path: '/servicos'
@@ -699,6 +718,7 @@ interface AppRouteChildren {
   AppPacotesClientesRoute: typeof AppPacotesClientesRoute
   AppProfissionaisRoute: typeof AppProfissionaisRoute
   AppRelatoriosRoute: typeof AppRelatoriosRoute
+  AppSecretariaIaRoute: typeof AppSecretariaIaRoute
   AppServicosRoute: typeof AppServicosRoute
 }
 
@@ -715,6 +735,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppPacotesClientesRoute: AppPacotesClientesRoute,
   AppProfissionaisRoute: AppProfissionaisRoute,
   AppRelatoriosRoute: AppRelatoriosRoute,
+  AppSecretariaIaRoute: AppSecretariaIaRoute,
   AppServicosRoute: AppServicosRoute,
 }
 

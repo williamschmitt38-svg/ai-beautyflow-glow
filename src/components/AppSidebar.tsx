@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
   Calendar, Users, Scissors, UserCog, Package, LayoutDashboard,
-  Settings, LogOut, Sparkles, Gift, Wallet, BarChart3, Bot, UsersRound, Shield,
+  Settings, LogOut, Sparkles, Gift, Wallet, BarChart3, Bot, UsersRound, Shield, MessageCircle,
 } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
@@ -29,6 +29,7 @@ const grupos = [
       { title: "Financeiro", url: "/app/financeiro", icon: Wallet },
       { title: "Relatórios", url: "/app/relatorios", icon: BarChart3 },
       { title: "AI Growth", url: "/app/ai-growth", icon: Bot },
+      { title: "Secretária IA", url: "/app/secretaria-ia", icon: MessageCircle },
     ],
   },
   {

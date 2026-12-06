@@ -80,7 +80,7 @@ const testimonials = [
 const planos = [
   { nome: "Starter", preco: "R$ 39,00", desc: "Para profissionais de estética começando a se organizar.", features: ["Até 2 profissionais", "Agenda completa", "CRM de clientes", "Link público de agendamento", "Relatórios básicos"] },
   { nome: "Pro", preco: "R$ 79,00", desc: "O plano mais escolhido por salões e clínicas em crescimento.", features: ["Até 8 profissionais", "Tudo do Starter", "Link na Bio Personalizado", "Dashboard de Custos vs Retorno", "Consultor financeiro com IA", "AI Growth com mensagens por IA", "Pacotes e sessões", "WhatsApp ilimitado", "Suporte prioritário"], destaque: true },
-  { nome: "Enterprise", preco: "R$ 129,90", desc: "Para redes e operações high-end.", features: ["Profissionais ilimitados", "Página de Vendas Exclusiva", "Dashboard de Custos vs Retorno", "Consultor financeiro com IA", "AI Growth com mensagens por IA", "White-label", "Multi-unidade", "API e integrações", "Onboarding dedicado", "Gerente de sucesso"] },
+  { nome: "Enterprise", preco: "R$ 129,90", desc: "Para redes e operações high-end.", features: ["⭐ Secretária IA no WhatsApp 24h (conexão por QR Code)", "Profissionais ilimitados", "Página de Vendas Exclusiva", "Dashboard de Custos vs Retorno", "Consultor financeiro com IA", "AI Growth com mensagens por IA", "White-label", "Multi-unidade", "API e integrações", "Onboarding dedicado", "Gerente de sucesso"] },
 ];
 
 const faqs = [
@@ -293,6 +293,44 @@ function Landing() {
                 </CardContent>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECRETARIA IA */}
+      <section id="secretaria-ia" className="relative overflow-hidden bg-zinc-900 px-6 py-24 text-white">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
+          <div className="min-w-0">
+            <Badge className={`${GRADIENT} mb-4 text-white`}><Crown className="mr-1 h-3 w-3" /> Exclusivo Enterprise</Badge>
+            <h2 className="text-4xl font-black tracking-tight md:text-5xl">Sua clínica atendendo e agendando <span className={GRADIENT_TEXT}>24h no WhatsApp</span></h2>
+            <p className="mt-4 text-lg text-zinc-300">Mesmo enquanto você dorme ou atende em cabine. A Secretária IA conversa como gente, entende o horário que a cliente quer e marca direto na sua agenda.</p>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+              {[
+                ["Zero clientes perdidas", "Resposta no primeiro segundo, de dia ou de madrugada."],
+                ["Agenda de verdade", "Lê horários livres, almoço e folgas antes de confirmar."],
+                ["Conexão por QR Code", "Use o WhatsApp que você já tem, sem trocar de número."],
+                ["Número protegido", "Só responde quem chamou e pausa quando você assume."],
+              ].map(([t, d]) => (
+                <li key={t} className="rounded-xl border border-white/10 bg-white/5 p-4">
+                  <div className="flex items-center gap-2 font-bold"><CheckCircle2 className="h-4 w-4 shrink-0 text-rose-400" />{t}</div>
+                  <p className="mt-1 text-sm text-zinc-400">{d}</p>
+                </li>
+              ))}
+            </ul>
+            <a href="#planos" className="mt-8 inline-block"><Button className={`${GRADIENT} text-white hover:opacity-90`}>Quero a Secretária IA</Button></a>
+          </div>
+          <div className="mx-auto w-full max-w-sm min-w-0 rounded-[2rem] border border-white/10 bg-zinc-800 p-4 shadow-2xl shadow-rose-500/20">
+            <div className="mb-3 flex items-center gap-2 border-b border-white/10 pb-3">
+              <div className={`flex h-9 w-9 items-center justify-center rounded-full ${GRADIENT} text-sm font-bold`}>G</div>
+              <div><div className="text-sm font-bold">Clínica Bella</div><div className="text-xs text-emerald-400">online</div></div>
+            </div>
+            <div className="space-y-2 text-sm">
+              <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-zinc-700 px-3 py-2">Oi, boa noite! Vocês têm horário para limpeza de pele sexta depois das 17h? <span className="block text-right text-[10px] text-zinc-400">23:15</span></div>
+              <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-emerald-700 px-3 py-2">Oi, Débora! ✨ Temos sim: 17h30 com a Camila. Posso confirmar para você? <span className="block text-right text-[10px] text-emerald-200">23:15</span></div>
+              <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-zinc-700 px-3 py-2">Pode sim, por favor!</div>
+              <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-emerald-700 px-3 py-2">Perfeito! Sexta às 17h30 está confirmado. Te esperamos com carinho 💖</div>
+            </div>
+            <div className="mt-4 rounded-xl bg-emerald-500/15 px-3 py-2 text-center text-xs font-semibold text-emerald-300">✅ Agendamento inserido automaticamente na agenda</div>
           </div>
         </div>
       </section>

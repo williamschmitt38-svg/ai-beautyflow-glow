@@ -11,7 +11,7 @@ const beneficios = [
   "Consultor financeiro com IA",
 ];
 
-export function UpgradeModal({ open, onOpenChange, message, badge = "Exclusivo Pro & Enterprise" }: { open: boolean; onOpenChange: (o: boolean) => void; message: string; badge?: string }) {
+export function UpgradeModal({ open, onOpenChange, message, badge = "Exclusivo Pro & Enterprise", items = beneficios }: { open: boolean; onOpenChange: (o: boolean) => void; message: string; badge?: string; items?: string[] }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
@@ -24,7 +24,7 @@ export function UpgradeModal({ open, onOpenChange, message, badge = "Exclusivo P
           <DialogDescription className="text-center">{message}</DialogDescription>
         </DialogHeader>
         <ul className="space-y-2 text-sm">
-          {beneficios.map((b) => <li key={b} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{b}</li>)}
+          {items.map((b) => <li key={b} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{b}</li>)}
         </ul>
         <Button asChild className="w-full" onClick={() => onOpenChange(false)}>
           <Link to="/app/configuracoes" search={{ tab: "cobranca" } as any}>Fazer Upgrade</Link>
