@@ -11,14 +11,12 @@
 - [x] Show only populated category tabs in internal and public catalogs.
 - [x] Verify create, rename, delete and empty-category behavior.
 
-# Salon subscriptions
-
 # Precificação
 
-- [ ] Create independent pricing calculator with Pro/Enterprise access and Starter upgrade modal.
-- [ ] Verify calculations and applying a price to the salon catalog.
+- [x] Create independent pricing calculator with Pro/Enterprise access and Starter upgrade modal.
+- [x] Verify calculations and applying a price to the salon catalog: seven tests passed; signed-in Pro price applied and read back, Starter upgrade navigation and mobile width verified with isolated test salons.
 
-# Salon subscriptions (verification)
+# Salon subscriptions
 
 - [x] Create monthly Stripe products and prices.
 - [x] Secure per-salon billing state and remove self-activation/trial extension.

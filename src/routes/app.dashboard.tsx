@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/page-head";
 import { useQuery } from "@tanstack/react-query";
 import { format, startOfMonth, endOfMonth, subDays } from "date-fns";
 import {
@@ -13,7 +14,7 @@ import { useSalao } from "@/hooks/useSalao";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
-export const Route = createFileRoute("/app/dashboard")({ component: Dashboard });
+export const Route = createFileRoute("/app/dashboard")({ head: () => pageHead("Dashboard", "Acompanhe faturamento, clientes e atendimentos do seu salão no GlowVitta."), component: Dashboard });
 
 const PIE_COLORS = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)"];
 
