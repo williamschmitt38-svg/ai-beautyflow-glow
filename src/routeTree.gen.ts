@@ -25,6 +25,7 @@ import { Route as AppFinanceiroRouteImport } from './routes/app.financeiro'
 import { Route as AppOnboardingRouteImport } from './routes/app.onboarding'
 import { Route as AppPacotesRouteImport } from './routes/app.pacotes'
 import { Route as AppPacotesClientesRouteImport } from './routes/app.pacotes-clientes'
+import { Route as AppPrecificacaoRouteImport } from './routes/app.precificacao'
 import { Route as AppProfissionaisRouteImport } from './routes/app.profissionais'
 import { Route as AppRelatoriosRouteImport } from './routes/app.relatorios'
 import { Route as AppSecretariaIaRouteImport } from './routes/app.secretaria-ia'
@@ -123,6 +124,11 @@ const AppPacotesRoute = AppPacotesRouteImport.update({
 const AppPacotesClientesRoute = AppPacotesClientesRouteImport.update({
   id: '/pacotes-clientes',
   path: '/pacotes-clientes',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPrecificacaoRoute = AppPrecificacaoRouteImport.update({
+  id: '/precificacao',
+  path: '/precificacao',
   getParentRoute: () => AppRoute,
 } as any)
 const AppProfissionaisRoute = AppProfissionaisRouteImport.update({
@@ -238,6 +244,7 @@ export interface FileRoutesByFullPath {
   '/app/onboarding': typeof AppOnboardingRoute
   '/app/pacotes': typeof AppPacotesRoute
   '/app/pacotes-clientes': typeof AppPacotesClientesRoute
+  '/app/precificacao': typeof AppPrecificacaoRoute
   '/app/profissionais': typeof AppProfissionaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/secretaria-ia': typeof AppSecretariaIaRoute
@@ -274,6 +281,7 @@ export interface FileRoutesByTo {
   '/app/onboarding': typeof AppOnboardingRoute
   '/app/pacotes': typeof AppPacotesRoute
   '/app/pacotes-clientes': typeof AppPacotesClientesRoute
+  '/app/precificacao': typeof AppPrecificacaoRoute
   '/app/profissionais': typeof AppProfissionaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/secretaria-ia': typeof AppSecretariaIaRoute
@@ -312,6 +320,7 @@ export interface FileRoutesById {
   '/app/onboarding': typeof AppOnboardingRoute
   '/app/pacotes': typeof AppPacotesRoute
   '/app/pacotes-clientes': typeof AppPacotesClientesRoute
+  '/app/precificacao': typeof AppPrecificacaoRoute
   '/app/profissionais': typeof AppProfissionaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/secretaria-ia': typeof AppSecretariaIaRoute
@@ -351,6 +360,7 @@ export interface FileRouteTypes {
     | '/app/onboarding'
     | '/app/pacotes'
     | '/app/pacotes-clientes'
+    | '/app/precificacao'
     | '/app/profissionais'
     | '/app/relatorios'
     | '/app/secretaria-ia'
@@ -387,6 +397,7 @@ export interface FileRouteTypes {
     | '/app/onboarding'
     | '/app/pacotes'
     | '/app/pacotes-clientes'
+    | '/app/precificacao'
     | '/app/profissionais'
     | '/app/relatorios'
     | '/app/secretaria-ia'
@@ -424,6 +435,7 @@ export interface FileRouteTypes {
     | '/app/onboarding'
     | '/app/pacotes'
     | '/app/pacotes-clientes'
+    | '/app/precificacao'
     | '/app/profissionais'
     | '/app/relatorios'
     | '/app/secretaria-ia'
@@ -567,6 +579,13 @@ declare module '@tanstack/react-router' {
       path: '/pacotes-clientes'
       fullPath: '/app/pacotes-clientes'
       preLoaderRoute: typeof AppPacotesClientesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/precificacao': {
+      id: '/app/precificacao'
+      path: '/precificacao'
+      fullPath: '/app/precificacao'
+      preLoaderRoute: typeof AppPrecificacaoRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/profissionais': {
@@ -716,6 +735,7 @@ interface AppRouteChildren {
   AppOnboardingRoute: typeof AppOnboardingRoute
   AppPacotesRoute: typeof AppPacotesRoute
   AppPacotesClientesRoute: typeof AppPacotesClientesRoute
+  AppPrecificacaoRoute: typeof AppPrecificacaoRoute
   AppProfissionaisRoute: typeof AppProfissionaisRoute
   AppRelatoriosRoute: typeof AppRelatoriosRoute
   AppSecretariaIaRoute: typeof AppSecretariaIaRoute
@@ -733,6 +753,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppOnboardingRoute: AppOnboardingRoute,
   AppPacotesRoute: AppPacotesRoute,
   AppPacotesClientesRoute: AppPacotesClientesRoute,
+  AppPrecificacaoRoute: AppPrecificacaoRoute,
   AppProfissionaisRoute: AppProfissionaisRoute,
   AppRelatoriosRoute: AppRelatoriosRoute,
   AppSecretariaIaRoute: AppSecretariaIaRoute,

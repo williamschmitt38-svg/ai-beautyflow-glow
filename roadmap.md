@@ -13,6 +13,13 @@
 
 # Salon subscriptions
 
+# Precificação
+
+- [ ] Create independent pricing calculator with Pro/Enterprise access and Starter upgrade modal.
+- [ ] Verify calculations and applying a price to the salon catalog.
+
+# Salon subscriptions (verification)
+
 - [x] Create monthly Stripe products and prices.
 - [x] Secure per-salon billing state and remove self-activation/trial extension.
 - [x] Add authenticated Checkout, subscription verification and customer portal.

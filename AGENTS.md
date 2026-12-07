@@ -18,3 +18,4 @@
 - Salon schedule rules live in src/lib/agenda.ts (resolverJanela) and are applied server-side in public booking; salon-wide closures are agenda_bloqueio rows with null profissional_id, so one table covers holidays and individual days off.
 - Enterprise-only salon fields (white-label flag, webhook URL) are guarded by a database trigger on salao, and webhooks are dispatched only server-side, so tenants cannot enable them by editing rows or exposing URLs to the browser.
 - Salon logos live in a private, salon-scoped storage bucket and are stored as long-lived signed URLs, because the workspace blocks public buckets.
+- Pricing math is shared between the calculator and its authenticated apply action; the server checks salon membership and plan and recalculates before updating a tenant-scoped service to prevent bypassing plan gates or trusting a client price.
