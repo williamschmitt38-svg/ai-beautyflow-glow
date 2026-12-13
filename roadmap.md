@@ -23,3 +23,7 @@
 - [x] Add authenticated Checkout, subscription verification and customer portal.
 - [x] Replace mock billing screen and verify authenticated Checkout/portal opening and unpaid status.
 - [ ] Verify paid activation, renewal and cancellation: requires a payment authorized by the user; the configured key is live.
+# Remoção da Secretária IA no WhatsApp
+
+- [x] Remove the feature route, sidebar entry and Enterprise benefits from the landing and billing screens.
+- [x] Verify landing removal in the browser, absence of feature references in source/generated routes and preservation of AI Growth WhatsApp links; build OK. Authenticated menu/billing visual checks are unavailable because the current account redirects to onboarding without a salon.
