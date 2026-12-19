@@ -16,10 +16,10 @@ function DemoFin() {
   const despesas = demoLancamentos.filter((l) => l.tipo === "despesa");
 
   const kpis = [
-    { label: "Receitas do mês", value: `R$ ${d.receitaMes.toLocaleString("pt-BR")}`, icon: TrendingUp, color: "text-emerald-600" },
-    { label: "A receber", value: `R$ ${d.aReceber.toLocaleString("pt-BR")}`, icon: Wallet, color: "text-amber-600" },
-    { label: "Despesas", value: `R$ ${d.despesasMes.toLocaleString("pt-BR")}`, icon: TrendingDown, color: "text-rose-600" },
-    { label: "Lucro líquido", value: `R$ ${d.lucroMes.toLocaleString("pt-BR")}`, icon: DollarSign, color: "text-primary" },
+    { label: "Receitas do mês", value: `R$ ${d.receitaMes.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, icon: TrendingUp, color: "text-emerald-600" },
+    { label: "A receber", value: `R$ ${d.aReceber.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, icon: Wallet, color: "text-amber-600" },
+    { label: "Despesas", value: `R$ ${d.despesasMes.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, icon: TrendingDown, color: "text-rose-600" },
+    { label: "Lucro líquido", value: `R$ ${d.lucroMes.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, icon: DollarSign, color: "text-primary" },
   ];
 
   return (
@@ -52,7 +52,7 @@ function DemoFin() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
                 <XAxis dataKey="mes" />
                 <YAxis />
-                <Tooltip formatter={(v: number) => `R$ ${v.toLocaleString("pt-BR")}`} />
+                <Tooltip formatter={(v: number) => `R$ ${v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} />
                 <Legend />
                 <Bar dataKey="receita" fill="#10B981" radius={[6,6,0,0]} name="Receita" />
                 <Bar dataKey="despesa" fill="#F43F5E" radius={[6,6,0,0]} name="Despesa" />
@@ -79,7 +79,7 @@ function DemoFin() {
                     <TableCell className="text-sm">{l.descricao}</TableCell>
                     <TableCell><Badge variant="secondary">{l.categoria}</Badge></TableCell>
                     <TableCell className="text-sm">{l.forma_pagamento ?? "—"}</TableCell>
-                    <TableCell className="text-right font-semibold text-emerald-600">R$ {l.valor.toLocaleString("pt-BR")}</TableCell>
+                    <TableCell className="text-right font-semibold text-emerald-600">R$ {l.valor.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -96,7 +96,7 @@ function DemoFin() {
                     <TableCell className="text-sm">{l.data}</TableCell>
                     <TableCell className="text-sm">{l.descricao}</TableCell>
                     <TableCell><Badge variant="outline">{l.categoria}</Badge></TableCell>
-                    <TableCell className="text-right font-semibold text-rose-600">R$ {l.valor.toLocaleString("pt-BR")}</TableCell>
+                    <TableCell className="text-right font-semibold text-rose-600">R$ {l.valor.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>

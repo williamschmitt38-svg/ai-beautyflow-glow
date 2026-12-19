@@ -27,3 +27,9 @@
 
 - [x] Remove the feature route, sidebar entry and Enterprise benefits from the landing and billing screens.
 - [x] Verify landing removal in the browser, absence of feature references in source/generated routes and preservation of AI Growth WhatsApp links; build OK. Authenticated menu/billing visual checks are unavailable because the current account redirects to onboarding without a salon.
+
+# Oferta e demonstração para revisão
+
+- [ ] Remover prova social sem lastro e alinhar promessas, WhatsApp manual e benefícios dos planos.
+- [ ] Corrigir demo: configurações, mensagens, contagens, duplicatas, moeda e status.
+- [ ] Conferir páginas e navegação sem alterar preços, limites, travas ou rotas; não publicar.

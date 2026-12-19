@@ -19,7 +19,7 @@ function DemoPacotes() {
               <CardDescription>{p.descricao}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-2">
-              <div className="text-3xl font-bold text-primary">R$ {p.valor.toFixed(2)}</div>
+              <div className="text-3xl font-bold text-primary">R$ {p.valor.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
               <div className="flex gap-2"><Badge variant="secondary">{p.total_sessoes} sessões</Badge><Badge variant="outline">{p.validade_dias} dias</Badge></div>
             </CardContent>
           </Card>

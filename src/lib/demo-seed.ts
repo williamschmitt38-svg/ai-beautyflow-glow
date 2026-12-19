@@ -33,12 +33,12 @@ export const demoSalao = {
   nome_salao: "Studio Beleza Excellence",
   nome_fantasia: "Beleza Excellence",
   slug: "studio-bela",
-  cnpj: "12.345.678/0001-90",
+  cnpj: "",
   endereco: "Rua Oscar Freire, 1234 — Jardins, São Paulo/SP",
   telefone: "(11) 3456-7890",
   whatsapp: "(11) 99999-8888",
   cor_primaria: "#F43F5E",
-  plano: "profissional",
+  plano: "pro",
   owner_email: "contato@belezaexcellence.com.br",
 };
 
@@ -197,7 +197,13 @@ function buildAgendamentos(): DemoAgendamento[] {
       duracao_minutos: srv.duracao_minutos, valor: srv.valor, status,
     };
   }).filter(Boolean) as DemoAgendamento[];
-  return [...hoje, ...rest];
+  const seen = new Set<string>();
+  return [...hoje, ...rest].filter((a) => {
+    const key = JSON.stringify([a.cliente_nome, a.profissional_nome, a.data, a.hora]);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 export const demoAgendamentos: DemoAgendamento[] = buildAgendamentos();
@@ -233,27 +239,28 @@ export type AIInsight = {
 
 export const demoAIInsights: AIInsight[] = [
   {
-    id: "ai1", severity: "alta", titulo: "8 clientes inativos há +45 dias",
+    id: "ai1", severity: "alta", titulo: "6 clientes inativos há +45 dias",
     resumo: "Recuperáveis com uma mensagem personalizada. A maioria fechou ticket alto antes de sumir.",
-    impacto_estimado: 2800, quantidade: 8,
+    impacto_estimado: 2800, quantidade: 6,
     clientes_amostra: ["Daniela Cardoso", "Letícia Barros", "Helena Vieira", "Bruna Faria", "Eduarda Salgado", "Cláudia Pinto"],
-    mensagem_whatsapp: "Oi {nome}! 💖 Faz um tempinho que não te vejo aqui no Studio Beleza Excellence! Estamos com horários livres essa semana e até uma surpresa pra você no próximo atendimento. Vem me visitar? 😊",
-    acao_texto: "Disparar campanha de reativação",
+    mensagem_whatsapp: "Oi Daniela! 💖 Faz um tempinho que não te vejo aqui no Studio Beleza Excellence! Estamos com horários livres essa semana e até uma surpresa pra você no próximo atendimento. Vem me visitar? 😊",
+    acao_texto: "Revisar mensagem de reativação",
   },
   {
     id: "ai2", severity: "alta", titulo: "5 clientes VIP sem retornar há +30 dias",
     resumo: "Clientes de alto ticket. Cada visita média = R$ 280. Risco de perda alto.",
     impacto_estimado: 3500, quantidade: 5,
     clientes_amostra: ["Patrícia Almeida", "Maria Silva", "Joana Pereira", "Camila Santos", "Ana Paula Souza"],
-    mensagem_whatsapp: "Olá {nome}! ✨ Como VIP do Studio Beleza Excellence, separei um horário premium pra você essa semana. Posso reservar? Quero te receber com uma cortesia exclusiva. 💄",
-    acao_texto: "Enviar convite premium",
+    mensagem_whatsapp: "Olá Patrícia! ✨ Como VIP do Studio Beleza Excellence, separei um horário premium pra você essa semana. Posso reservar? Quero te receber com uma cortesia exclusiva. 💄",
+    acao_texto: "Revisar convite premium",
   },
   {
     id: "ai3", severity: "oportunidade", titulo: "Pacote Facial converte 60% da base",
     resumo: "60% das clientes que receberam oferta de Pacote Facial Premium converteram. Vale repetir.",
     impacto_estimado: 8400, quantidade: 14,
-    mensagem_whatsapp: "Oi {nome}! ✨ Acabou de chegar uma novidade que vai te encantar: nosso Pacote Facial Premium com 6 sessões. Quer conhecer com 15% de desconto exclusivo? 🌸",
-    acao_texto: "Criar campanha de pacote",
+    clientes_amostra: demoClientes.slice(0, 14).map((c) => c.nome),
+    mensagem_whatsapp: "Oi Maria! ✨ Acabou de chegar uma novidade que vai te encantar: nosso Pacote Facial Premium com 6 sessões. Quer conhecer com 15% de desconto exclusivo? 🌸",
+    acao_texto: "Revisar mensagem de pacote",
   },
   {
     id: "ai4", severity: "media", titulo: "Terças 14h-16h: baixa ocupação",
@@ -265,8 +272,9 @@ export const demoAIInsights: AIInsight[] = [
     id: "ai5", severity: "oportunidade", titulo: "12 aniversariantes do mês",
     resumo: "Mensagem comemorativa + 20% off em qualquer serviço. Conversão histórica: 45%.",
     impacto_estimado: 2500, quantidade: 12,
-    mensagem_whatsapp: "Feliz aniversário, {nome}! 🎉 Pra comemorar, separei 20% de desconto em qualquer serviço durante o seu mês de aniversário. Vem se mimar com a gente? 💖",
-    acao_texto: "Enviar mensagens de aniversário",
+    clientes_amostra: demoClientes.slice(0, 12).map((c) => c.nome),
+    mensagem_whatsapp: "Feliz aniversário, Camila! 🎉 Pra comemorar, separei 20% de desconto em qualquer serviço durante o seu mês de aniversário. Vem se mimar com a gente? 💖",
+    acao_texto: "Revisar mensagem de aniversário",
   },
 ];
 

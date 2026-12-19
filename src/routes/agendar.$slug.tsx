@@ -72,7 +72,7 @@ function AgendarPublic() {
     mutationFn: (cliente: ClienteForm) => createAg({ data: { slug, servico_id: servicoId, profissional_id: profId, data, hora, ...cliente } }),
     onSuccess: (r: any) => {
       setDone({ data: r.agendamento.data, hora: r.agendamento.hora });
-      toast.success("Agendamento confirmado!", { description: `Confirmação enviada por WhatsApp para ${getValues("cliente_telefone")}` });
+      toast.success("Agendamento registrado. Guarde este horário.");
     },
     onError: (e: any) => toast.error(e.message),
   });

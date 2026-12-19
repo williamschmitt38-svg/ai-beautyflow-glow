@@ -1,8 +1,8 @@
 import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
 import {
   Sparkles, Calendar, Package, Users, BarChart3, DollarSign, Brain,
-  UserCheck, CheckCircle2, AlertCircle, Play, Star, ArrowRight, Zap,
-  TrendingUp, MessageCircle, Crown,
+  UserCheck, CheckCircle2, AlertCircle, Play, ArrowRight,
+  TrendingUp, Crown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -33,12 +33,12 @@ const GRADIENT = "bg-gradient-to-r from-rose-500 to-pink-500";
 const GRADIENT_TEXT = "bg-gradient-to-r from-rose-500 to-pink-500 bg-clip-text text-transparent";
 
 const modulos = [
-  { icon: Calendar, tag: "CORE", title: "Agenda Inteligente", desc: "Drag-and-drop, validação de conflitos, gestão por profissional, bloqueio de horários. Zero double-booking." },
+  { icon: Calendar, tag: "CORE", title: "Agenda Inteligente", desc: "Agenda sem conflito de horário, gestão por profissional e bloqueio de horários." },
   { icon: Users, tag: "CORE", title: "CRM de Clientes", desc: "Ficha completa com histórico, observações, alergias, preferências, aniversário e indicadores de fidelidade." },
   { icon: UserCheck, tag: "OPERACIONAL", title: "Gestão de Profissionais", desc: "Cadastro por especialidade, horários por dia, vínculo com agenda, comissão por serviço." },
   { icon: Package, tag: "COMERCIAL", title: "Pacotes & Sessões", desc: "Pacotes com validade, sessões usadas, pagamentos parcelados, saldo restante por cliente." },
   { icon: DollarSign, tag: "GESTÃO", title: "Financeiro & KPIs", desc: "Receita por período, ticket médio, formas de pagamento, projeções e DRE em tempo real." },
-  { icon: Brain, tag: "IA", title: "AI Growth Engine", desc: "Motor de IA que analisa dados, detecta oportunidades e gera mensagens personalizadas prontas para enviar." },
+  { icon: Brain, tag: "IA", title: "AI Growth Engine", desc: "Identifica clientes sumidas e aniversariantes pela agenda e sugere mensagens para revisão e envio manual." },
 ];
 
 const dores = [
@@ -47,46 +47,34 @@ const dores = [
   "Sem controle de receita real — só um número solto no final do mês",
   "Pacotes vendidos no caderno, sessões perdidas, clientes sem controle",
   "Sem visão de quais serviços geram mais ou quais profissionais são mais rentáveis",
-  "No-show alto por falta de confirmação automática e lembrete pré-atendimento",
+  "Dificuldade para acompanhar os horários reservados e o retorno das clientes",
 ];
 
 const steps = [
-  { n: "01", t: "Configure seu salão", d: "Nome, logo, cor da marca, slug público. Sistema com a cara do seu negócio em minutos." },
+  { n: "01", t: "Configure seu salão", d: "Nome, logo, cor da marca, slug público. Sistema com a cara do seu negócio, em poucos passos." },
   { n: "02", t: "Cadastre serviços e equipe", d: "Serviços com duração e valor, profissionais com especialidades e horários por dia." },
   { n: "03", t: "Receba agendamentos", d: "Link público para o cliente agendar sozinho 24/7, ou lançamento manual pela recepção." },
   { n: "04", t: "Cresça com IA", d: "Sistema analisa histórico, sugere ações concretas pra aumentar receita e reativar clientes." },
 ];
 
 const aiBenefits = [
-  "Dashboard de Custos vs Retorno: saiba o lucro real do mês (Pro e Enterprise)",
-  "Reativa clientes inativos automaticamente",
-  "Detecta horários fracos e sugere promoções",
-  "Mensagens prontas para WhatsApp em 1 clique",
-  "Insights de conversão por serviço e profissional",
-];
-
-const insights = [
-  { tag: "ALTA", color: "bg-rose-500/15 text-rose-300 border-rose-500/30", title: "8 clientes inativos há +45 dias", desc: "Recuperáveis com mensagem personalizada. Impacto estimado +R$ 2.800." },
-  { tag: "MÉDIA", color: "bg-amber-500/15 text-amber-300 border-amber-500/30", title: "Terças 14h-16h: 3 slots vagos", desc: "Padrão semanal de baixa ocupação. Sugestão: promo manicure expressa." },
-  { tag: "OPORTUNIDADE", color: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30", title: "Pacote facial: 60% de conversão", desc: "Campanha sugerida para base inativa. Impacto estimado +R$ 8.400." },
-];
-
-const testimonials = [
-  { nome: "Ana Silveira", salao: "Studio Ana Silveira", txt: "Reduzi no-show em 60% e aumentei o ticket médio em 35% no primeiro mês de uso do GlowVitta." },
-  { nome: "Marcos Costa", salao: "Espaço Beleza Premium", txt: "A IA de reativação trouxe clientes de volta. Em 3 semanas recuperei R$ 4.200 em serviços." },
-  { nome: "Juliana Ramos", salao: "Rede Bella Vita", txt: "Gerenciar 3 unidades ficou simples. Cada salão é um ambiente isolado, mas eu vejo tudo." },
+  "Clientes sumidas identificadas a partir da agenda",
+  "Aniversariantes do mês para você entrar em contato",
+  "Mensagem sugerida para revisar antes de enviar",
+  "Envio manual pelo seu WhatsApp, com um toque",
+  "Mensagens geradas por IA nos planos Pro e Enterprise",
 ];
 
 const planos = [
-  { nome: "Starter", preco: "R$ 39,00", desc: "Para profissionais de estética começando a se organizar.", features: ["Até 2 profissionais", "Agenda completa", "CRM de clientes", "Link público de agendamento", "Relatórios básicos"] },
-  { nome: "Pro", preco: "R$ 79,00", desc: "O plano mais escolhido por salões e clínicas em crescimento.", features: ["Até 8 profissionais", "Tudo do Starter", "Link na Bio Personalizado", "Dashboard de Custos vs Retorno", "Consultor financeiro com IA", "AI Growth com mensagens por IA", "Pacotes e sessões", "WhatsApp ilimitado", "Suporte prioritário"], destaque: true },
-  { nome: "Enterprise", preco: "R$ 129,90", desc: "Para redes e operações high-end.", features: ["Profissionais ilimitados", "Página de Vendas Exclusiva", "Dashboard de Custos vs Retorno", "Consultor financeiro com IA", "AI Growth com mensagens por IA", "White-label", "Multi-unidade", "API e integrações", "Onboarding dedicado", "Gerente de sucesso"] },
+  { nome: "Starter", preco: "R$ 39,00", desc: "Para profissionais de estética começando a se organizar.", features: ["Até 2 profissionais", "Agenda completa", "CRM de clientes", "Link público de agendamento", "Pacotes de sessões", "Financeiro básico"] },
+  { nome: "Pro", preco: "R$ 79,00", desc: "Recomendado para salões e clínicas em crescimento.", features: ["Tudo do Starter", "Até 8 profissionais", "AI Growth com IA para envio manual", "Custos vs Retorno", "Consultor financeiro IA", "Histórico LTV", "Precificação inteligente"], destaque: true },
+  { nome: "Enterprise", preco: "R$ 129,90", desc: "Para redes e operações high-end.", features: ["Tudo do Pro", "Profissionais ilimitados", "Várias unidades", "White-label", "Webhooks"] },
 ];
 
 const faqs = [
   { q: "Preciso instalar alguma coisa?", a: "Não. O GlowVitta roda 100% no navegador, no celular e no computador. Basta criar a conta e começar a usar." },
-  { q: "E se eu já tiver dados em outro sistema?", a: "Importamos sua base de clientes e serviços por planilha. Nosso time faz a migração com você no plano Pro e Enterprise." },
-  { q: "A IA realmente funciona?", a: "Sim. A IA analisa o histórico real do seu salão e gera sugestões concretas — quem reativar, qual horário promover, qual pacote oferecer." },
+  { q: "E se eu já tiver dados em outro sistema?", a: "Você pode importar clientes por planilha na tela Clientes, conferir a prévia e confirmar os cadastros." },
+  { q: "A IA realmente funciona?", a: "O AI Growth identifica clientes sumidas e aniversariantes a partir da sua agenda e sugere a mensagem. Você revisa e envia pelo seu WhatsApp, com um toque." },
   { q: "Posso cancelar quando quiser?", a: "Sim, sem multa e sem fidelidade. O teste é de 14 dias e nem pedimos cartão de crédito." },
   { q: "Funciona para barbearia e estética?", a: "Funciona para qualquer salão de beleza, estética, barbearia, nail bar ou clínica de bem-estar." },
   { q: "Como funciona o link de agendamento público?", a: "Cada salão recebe um link único (ex: glowvitta.app/agendar/seu-salao). Você compartilha no Instagram, WhatsApp e o cliente reserva sozinho." },
@@ -126,8 +114,8 @@ function Landing() {
             <Sparkles className="mr-1.5 h-3 w-3" /> Estética e Saúde: salões, clínicas e bem-estar
           </Badge>
           <h1 className="text-5xl font-black tracking-tight md:text-7xl">
-            Seu salão rodando em <br className="hidden md:block" />
-            <span className={GRADIENT_TEXT}>piloto automático</span>
+            Seu salão organizado com <br className="hidden md:block" />
+            <span className={GRADIENT_TEXT}>agenda e lucro visível</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-xl text-zinc-600">
             Agenda inteligente, CRM premium, pacotes, IA de crescimento — tudo em um sistema que entende o seu negócio.
@@ -144,24 +132,7 @@ function Landing() {
               </Button>
             </Link>
           </div>
-          <p className="mt-5 text-sm text-zinc-500">Sem cartão de crédito · 14 dias grátis · Setup em 5 minutos</p>
-        </div>
-      </section>
-
-      {/* STATS */}
-      <section className={`${GRADIENT} px-6 py-14 text-white`}>
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 md:grid-cols-4">
-          {[
-            { v: "+3.500", l: "Salões ativos" },
-            { v: "2M+", l: "Agendamentos/ano" },
-            { v: "94%", l: "Taxa de retenção" },
-            { v: "4.9★", l: "Avaliação média" },
-          ].map((s) => (
-            <div key={s.l} className="text-center">
-              <div className="text-4xl font-black md:text-5xl">{s.v}</div>
-              <div className="mt-1 text-sm font-medium text-white/90">{s.l}</div>
-            </div>
-          ))}
+          <p className="mt-5 text-sm text-zinc-500">Sem cartão de crédito · 14 dias grátis · Configure em poucos passos</p>
         </div>
       </section>
 
@@ -170,7 +141,7 @@ function Landing() {
         <div className="mx-auto max-w-6xl">
           <div className="mb-14 text-center">
             <Badge variant="outline" className="mb-3">Plataforma completa</Badge>
-            <h2 className="text-4xl font-black tracking-tight md:text-5xl">6 módulos. Um sistema. <span className={GRADIENT_TEXT}>Zero fricção.</span></h2>
+            <h2 className="text-4xl font-black tracking-tight md:text-5xl">6 módulos. Um sistema. <span className={GRADIENT_TEXT}>Gestão integrada.</span></h2>
             <p className="mt-4 text-lg text-zinc-600">Tudo integrado. Adeus às 5 ferramentas diferentes.</p>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -216,7 +187,7 @@ function Landing() {
         <div className="mx-auto max-w-6xl">
           <div className="mb-14 text-center">
             <Badge variant="outline" className="mb-3">Como funciona</Badge>
-            <h2 className="text-4xl font-black tracking-tight md:text-5xl">Do zero ao operando em <span className={GRADIENT_TEXT}>menos de 1 hora</span></h2>
+            <h2 className="text-4xl font-black tracking-tight md:text-5xl">Configure seu salão <span className={GRADIENT_TEXT}>em poucos passos</span></h2>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {steps.map((s) => (
@@ -235,8 +206,8 @@ function Landing() {
         <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
           <div>
             <Badge className={`${GRADIENT} mb-4 text-white`}><Brain className="mr-1.5 h-3 w-3" /> AI Growth Engine</Badge>
-            <h2 className="text-4xl font-black tracking-tight md:text-5xl">IA que cresce o seu salão <span className={GRADIENT_TEXT}>no automático</span></h2>
-            <p className="mt-4 text-lg text-zinc-400">Não é só um chatbot. É um motor que analisa seu histórico, identifica oportunidades reais e entrega ações prontas.</p>
+            <h2 className="text-4xl font-black tracking-tight md:text-5xl">Clientes sumidas identificadas. <span className={GRADIENT_TEXT}>Você decide o contato.</span></h2>
+            <p className="mt-4 text-lg text-zinc-400">O AI Growth identifica clientes sumidas e aniversariantes a partir da sua agenda e sugere a mensagem. Você revisa e envia pelo seu WhatsApp, com um toque.</p>
             <ul className="mt-8 space-y-3">
               {aiBenefits.map((b) => (
                 <li key={b} className="flex items-start gap-3">
@@ -247,51 +218,14 @@ function Landing() {
                 </li>
               ))}
             </ul>
-            <Link to="/demo/dashboard"><Button size="lg" className={`mt-8 ${GRADIENT} h-12 px-7 text-white hover:opacity-90`}>Ver IA em ação <ArrowRight className="ml-2 h-4 w-4" /></Button></Link>
+            <Link to="/demo/ai-growth"><Button size="lg" className={`mt-8 ${GRADIENT} h-12 px-7 text-white hover:opacity-90`}>Ver IA em ação <ArrowRight className="ml-2 h-4 w-4" /></Button></Link>
           </div>
           <div className="space-y-4">
-            {insights.map((i) => (
-              <div key={i.title} className="rounded-2xl border border-zinc-800 bg-gradient-to-br from-zinc-800/60 to-zinc-900 p-6 shadow-2xl">
-                <div className="flex items-center justify-between">
-                  <Badge variant="outline" className={`${i.color} font-bold`}>{i.tag}</Badge>
-                  <Zap className="h-4 w-4 text-zinc-500" />
-                </div>
-                <h4 className="mt-3 font-bold text-white">{i.title}</h4>
-                <p className="mt-1.5 text-sm text-zinc-400">{i.desc}</p>
-                <div className="mt-4 flex gap-2">
-                  <Button size="sm" className={`${GRADIENT} h-8 text-xs text-white hover:opacity-90`}><MessageCircle className="mr-1 h-3 w-3" /> Gerar mensagem</Button>
-                  <Button size="sm" variant="ghost" className="h-8 text-xs text-zinc-300 hover:bg-zinc-800 hover:text-white">Detalhes</Button>
-                </div>
+            {["Agenda sem conflito de horário", "Link público de agendamento", "Pacotes com saldo controlado", "Custos e lucro visíveis"].map((title) => (
+              <div key={title} className="rounded-2xl border border-zinc-800 bg-gradient-to-br from-zinc-800/60 to-zinc-900 p-6 shadow-2xl">
+                <CheckCircle2 className="h-4 w-4 text-rose-400" />
+                <h4 className="mt-3 font-bold text-white">{title}</h4>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* TESTIMONIALS */}
-      <section className="px-6 py-24">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-12 text-center">
-            <Badge variant="outline" className="mb-3">Cases reais</Badge>
-            <h2 className="text-4xl font-black tracking-tight md:text-5xl">Quem usa, recomenda</h2>
-          </div>
-          <div className="grid gap-6 md:grid-cols-3">
-            {testimonials.map((t) => (
-              <Card key={t.nome} className="border-zinc-200 bg-white">
-                <CardContent className="p-7">
-                  <div className="mb-3 flex gap-0.5">
-                    {[1,2,3,4,5].map((s) => <Star key={s} className="h-4 w-4 fill-amber-400 text-amber-400" />)}
-                  </div>
-                  <p className="text-sm leading-relaxed text-zinc-700">"{t.txt}"</p>
-                  <div className="mt-5 flex items-center gap-3 border-t pt-4">
-                    <div className={`flex h-10 w-10 items-center justify-center rounded-full ${GRADIENT} font-bold text-white`}>{t.nome[0]}</div>
-                    <div>
-                      <div className="text-sm font-bold">{t.nome}</div>
-                      <div className="text-xs text-zinc-500">{t.salao}</div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
             ))}
           </div>
         </div>
@@ -310,7 +244,7 @@ function Landing() {
               <Card key={p.nome} className={p.destaque ? "relative min-w-0 md:scale-105 border-0 bg-zinc-900 text-white shadow-2xl shadow-rose-500/20" : "min-w-0 border-zinc-200 bg-white"}>
                 {p.destaque && (
                   <Badge className={`absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap ${GRADIENT} text-white shadow-lg`}>
-                    <Crown className="mr-1 h-3 w-3" /> Mais escolhido
+                    <Crown className="mr-1 h-3 w-3" /> Recomendado
                   </Badge>
                 )}
                 <CardContent className="p-8 md:p-6 lg:p-8">
@@ -357,8 +291,8 @@ function Landing() {
       <section className={`${GRADIENT} px-6 py-24 text-center text-white`}>
         <div className="mx-auto max-w-3xl">
           <TrendingUp className="mx-auto mb-5 h-12 w-12" />
-          <h2 className="text-4xl font-black tracking-tight md:text-5xl">Pronto para crescer no automático?</h2>
-          <p className="mt-4 text-lg text-white/90">Junte-se a salões, clínicas e espaços de bem-estar que transformaram a gestão com GlowVitta.</p>
+          <h2 className="text-4xl font-black tracking-tight md:text-5xl">Pronto para organizar sua agenda e acompanhar seu lucro?</h2>
+          <p className="mt-4 text-lg text-white/90">Organize seu salão, clínica ou espaço de bem-estar com o GlowVitta.</p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link to="/entrar">
               <Button size="lg" className="h-14 bg-white px-8 text-base font-bold text-rose-600 hover:bg-zinc-100">

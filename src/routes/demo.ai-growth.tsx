@@ -1,8 +1,8 @@
 import { pageHead } from "@/lib/page-head";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Brain, Sparkles, Copy, Zap, TrendingUp, ChevronRight, Send } from "lucide-react";
+import { Brain, Sparkles, Copy, TrendingUp, ChevronRight, Send } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -28,7 +28,7 @@ function DemoAIGrowth() {
         </div>
         <div className="flex-1">
           <h1 className="text-3xl font-bold tracking-tight">AI Growth Engine</h1>
-          <p className="text-muted-foreground">Oportunidades geradas a partir do histórico do salão</p>
+          <p className="text-muted-foreground">O AI Growth identifica clientes sumidas e aniversariantes a partir da sua agenda e sugere a mensagem. Você revisa e envia pelo seu WhatsApp, com um toque.</p>
         </div>
         <Badge className="bg-gradient-to-r from-rose-500 to-pink-500 text-white">Beta</Badge>
       </div>
@@ -37,11 +37,11 @@ function DemoAIGrowth() {
         <CardContent className="flex flex-wrap items-center justify-between gap-4 p-6">
           <div>
             <div className="text-sm font-medium text-zinc-400">Receita potencial recuperável</div>
-            <div className="mt-1 text-4xl font-black">R$ {total.toLocaleString("pt-BR")}</div>
+            <div className="mt-1 text-4xl font-black">R$ {total.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
             <div className="mt-1 text-xs text-zinc-500">{demoAIInsights.length} oportunidades esta semana</div>
           </div>
-          <Button className="bg-gradient-to-r from-rose-500 to-pink-500 text-white hover:opacity-90" onClick={() => toast.success("Demo — campanhas seriam disparadas")}>
-            <Zap className="mr-2 h-4 w-4" /> Executar todas
+          <Button className="bg-gradient-to-r from-rose-500 to-pink-500 text-white hover:opacity-90" onClick={() => setExpanded(demoAIInsights[0]?.id ?? null)}>
+            <Copy className="mr-2 h-4 w-4" /> Revisar mensagens
           </Button>
         </CardContent>
       </Card>
@@ -52,9 +52,7 @@ function DemoAIGrowth() {
         ))}
       </div>
 
-      <div className="rounded-xl border bg-muted/40 p-4 text-xs text-muted-foreground">
-        <strong>Pendente (mock):</strong> integração real com Lovable AI Gateway, WhatsApp Business API e Email transacional. <Link to="/" className="text-primary underline">Voltar ao site</Link>
-      </div>
+
     </div>
   );
 }
@@ -72,7 +70,7 @@ function InsightCard({ ins, expanded, onToggle }: { ins: AIInsight; expanded: bo
             <div className="flex-1">
               <div className="mb-1.5 flex flex-wrap items-center gap-2">
                 <Badge variant="outline" className={s.color}>{s.label}</Badge>
-                <Badge variant="secondary"><TrendingUp className="mr-1 h-3 w-3" /> +R$ {ins.impacto_estimado.toLocaleString("pt-BR")}</Badge>
+                <Badge variant="secondary"><TrendingUp className="mr-1 h-3 w-3" /> +R$ {ins.impacto_estimado.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</Badge>
               </div>
               <h3 className="font-bold leading-tight">{ins.titulo}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{ins.resumo}</p>
@@ -84,7 +82,7 @@ function InsightCard({ ins, expanded, onToggle }: { ins: AIInsight; expanded: bo
           <div className="space-y-4 border-t bg-muted/30 p-5">
             {ins.clientes_amostra && (
               <div>
-                <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Clientes ({ins.quantidade})</div>
+                <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Clientes ({ins.clientes_amostra.length})</div>
                 <div className="flex flex-wrap gap-1.5">
                   {ins.clientes_amostra.map((c) => <Badge key={c} variant="outline">{c}</Badge>)}
                 </div>
@@ -102,7 +100,7 @@ function InsightCard({ ins, expanded, onToggle }: { ins: AIInsight; expanded: bo
                   <Copy className="mr-2 h-3 w-3" /> Copiar
                 </Button>
               )}
-              <Button size="sm" className="bg-gradient-to-r from-rose-500 to-pink-500 text-white hover:opacity-90" onClick={() => toast.success(`"${ins.acao_texto}" enfileirada`)}>
+              <Button size="sm" className="bg-gradient-to-r from-rose-500 to-pink-500 text-white hover:opacity-90" onClick={() => toast.info("Demonstração: revise o exemplo e copie a mensagem. Nenhuma mensagem foi enviada.")}>
                 <Send className="mr-2 h-3 w-3" /> {ins.acao_texto}
               </Button>
             </div>

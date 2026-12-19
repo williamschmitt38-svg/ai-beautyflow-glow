@@ -37,7 +37,7 @@ function DemoRelatorios() {
 
       <div className="grid gap-4 md:grid-cols-4">
         {[
-          { l: "Receita período", v: `R$ ${demoKpis.receitaMes.toLocaleString("pt-BR")}`, i: DollarSign },
+          { l: "Receita período", v: `R$ ${demoKpis.receitaMes.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, i: DollarSign },
           { l: "Atendimentos", v: demoKpis.agendamentosMes, i: Calendar },
           { l: "Clientes ativos", v: demoKpis.clientesAtivos, i: Users },
           { l: "Crescimento MoM", v: "+12%", i: TrendingUp },
@@ -58,7 +58,7 @@ function DemoRelatorios() {
           <div className="h-64"><ResponsiveContainer><BarChart data={demoReceitaMensal}>
             <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
             <XAxis dataKey="mes" /><YAxis />
-            <Tooltip formatter={(v: number) => `R$ ${v.toLocaleString("pt-BR")}`} />
+            <Tooltip formatter={(v: number) => `R$ ${v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} />
             <Legend /><Bar dataKey="receita" fill="#F43F5E" radius={[6,6,0,0]} /><Bar dataKey="despesa" fill="#71717a" radius={[6,6,0,0]} />
           </BarChart></ResponsiveContainer></div>
         </CardContent></Card>
@@ -92,8 +92,8 @@ function DemoRelatorios() {
             <tr key={r.nome} className="border-b">
               <td className="py-3 font-semibold">{r.nome}</td>
               <td>{r.atendimentos}</td>
-              <td>R$ {r.receita.toLocaleString("pt-BR")}</td>
-              <td className="text-emerald-600 font-semibold">R$ {r.comissao.toLocaleString("pt-BR")}</td>
+              <td>R$ {r.receita.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+              <td className="text-emerald-600 font-semibold">R$ {r.comissao.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
               <td><Badge variant="outline" className="border-amber-500/30 bg-amber-500/10 text-amber-700">★ {r.nota}</Badge></td>
             </tr>
           ))}</tbody>

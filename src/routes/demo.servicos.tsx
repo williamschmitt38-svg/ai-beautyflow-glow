@@ -21,7 +21,7 @@ function DemoServicos() {
                 <TableCell className="font-medium">{s.nome}</TableCell>
                 <TableCell><Badge variant="secondary">{s.categoria}</Badge></TableCell>
                 <TableCell>{s.duracao_minutos} min</TableCell>
-                <TableCell>R$ {s.valor.toFixed(2)}</TableCell>
+                <TableCell>R$ {s.valor.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</TableCell>
               </TableRow>
             ))}
           </TableBody>

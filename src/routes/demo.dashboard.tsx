@@ -31,18 +31,18 @@ function DemoDashboard() {
   const d = demoDashboardKpis();
 
   const alertas = [
-    { color: "from-rose-500/10 to-rose-500/0 border-rose-500/30", icon: AlertCircle, iconBg: "bg-rose-500 text-white", title: "8 clientes VIP sem retorno há +30 dias", desc: "Reativar pode gerar +R$ 2.800", cta: "Ver insights" },
+    { color: "from-rose-500/10 to-rose-500/0 border-rose-500/30", icon: AlertCircle, iconBg: "bg-rose-500 text-white", title: "8 clientes VIP sem retorno há +30 dias", desc: "Reativar pode gerar +R$ 2.800,00", cta: "Ver insights" },
     { color: "from-amber-500/10 to-amber-500/0 border-amber-500/30", icon: Calendar, iconBg: "bg-amber-500 text-white", title: "Terças 14h-16h: 3 slots vagos esta semana", desc: "Padrão semanal de baixa ocupação", cta: "Criar promo" },
-    { color: "from-emerald-500/10 to-emerald-500/0 border-emerald-500/30", icon: Sparkles, iconBg: "bg-emerald-500 text-white", title: "Patrícia confirmou Pacote Facial Premium", desc: "+R$ 1.500 fechado agora", cta: "Ver pacote" },
-    { color: "from-purple-500/10 to-purple-500/0 border-purple-500/30", icon: Cake, iconBg: "bg-purple-500 text-white", title: "12 aniversariantes este mês", desc: "Enviar mensagem com 20% off", cta: "Disparar" },
+    { color: "from-emerald-500/10 to-emerald-500/0 border-emerald-500/30", icon: Sparkles, iconBg: "bg-emerald-500 text-white", title: "Patrícia confirmou Pacote Facial Premium", desc: "+R$ 1.500,00 fechado agora", cta: "Ver pacote" },
+    { color: "from-purple-500/10 to-purple-500/0 border-purple-500/30", icon: Cake, iconBg: "bg-purple-500 text-white", title: "12 aniversariantes este mês", desc: "Enviar mensagem com 20% off", cta: "Revisar mensagem" },
   ];
 
   const kpis = [
     { label: "Agendamentos hoje", value: demoKpis.agendamentosHoje, delta: "+3 vs ontem", icon: Calendar },
-    { label: "Receita do mês", value: `R$ ${demoKpis.receitaMes.toLocaleString("pt-BR")}`, delta: "+12% vs anterior", icon: DollarSign },
+    { label: "Receita do mês", value: `R$ ${demoKpis.receitaMes.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, delta: "+12% vs anterior", icon: DollarSign },
     { label: "Clientes ativos", value: demoKpis.clientesAtivos, delta: "+18 este mês", icon: Users },
     { label: "Taxa de retorno", value: `${demoKpis.taxaRetorno}%`, delta: "+5%", icon: Repeat },
-    { label: "Ticket médio", value: `R$ ${demoKpis.ticketMedio}`, delta: "+8%", icon: TrendingUp },
+    { label: "Ticket médio", value: `R$ ${demoKpis.ticketMedio.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, delta: "+8%", icon: TrendingUp },
     { label: "Pacotes ativos", value: demoKpis.pacotesAtivos, delta: "8 vencendo", icon: Package },
     { label: "No-show", value: `${demoKpis.noShowRate}%`, delta: "-2%", icon: AlertCircle },
     { label: "Ocupação", value: `${demoKpis.taxaOcupacao}%`, delta: "Acima da meta", icon: Percent },
@@ -110,7 +110,7 @@ function DemoDashboard() {
                   <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
                   <XAxis dataKey="mes" />
                   <YAxis />
-                  <Tooltip formatter={(v: number) => `R$ ${v.toLocaleString("pt-BR")}`} />
+                  <Tooltip formatter={(v: number) => `R$ ${v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} />
                   <Bar dataKey="receita" fill="#F43F5E" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -131,9 +131,9 @@ function DemoDashboard() {
             </div>
             <div className="space-y-2.5">
               {[
-                { tag: "ALTA", color: "text-rose-300", title: "8 inativos +45d", val: "+R$ 2.8k" },
-                { tag: "OPP", color: "text-emerald-300", title: "Pacote facial 60%", val: "+R$ 8.4k" },
-                { tag: "MED", color: "text-amber-300", title: "Terças 14h-16h", val: "+R$ 1.2k" },
+                { tag: "ALTA", color: "text-rose-300", title: "8 inativos +45d", val: "+R$ 2.800,00" },
+                { tag: "OPP", color: "text-emerald-300", title: "Pacote facial 60%", val: "+R$ 8.400,00" },
+                { tag: "MED", color: "text-amber-300", title: "Terças 14h-16h", val: "+R$ 1.200,00" },
               ].map((i) => (
                 <div key={i.title} className="flex items-center justify-between rounded-lg bg-white/5 p-3">
                   <div className="flex items-center gap-2">
@@ -159,7 +159,7 @@ function DemoDashboard() {
           <div className="mb-4 flex items-center justify-between">
             <div>
               <h3 className="font-bold">Agendamentos de hoje</h3>
-              <p className="text-xs text-muted-foreground">{demoAgendamentosHoje.length} agendamentos · Receita potencial R$ {demoAgendamentosHoje.reduce((s,a) => s+a.valor, 0).toLocaleString("pt-BR")}</p>
+              <p className="text-xs text-muted-foreground">{demoAgendamentosHoje.length} agendamentos · Receita potencial R$ {demoAgendamentosHoje.reduce((s,a) => s+a.valor, 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
             </div>
             <Link to="/demo/agendamentos"><Button variant="outline" size="sm">Ver agenda completa</Button></Link>
           </div>
@@ -181,8 +181,8 @@ function DemoDashboard() {
                     </span>
                   </div>
                 </div>
-                <Badge variant="outline" className={statusBadge[a.status] ?? statusBadge.agendado}>{a.status.replace("_", " ")}</Badge>
-                <div className="w-20 text-right text-sm font-semibold">R$ {a.valor}</div>
+                <Badge variant="outline" className={statusBadge[a.status] ?? statusBadge.agendado}>{a.status === "concluido" ? "Concluído" : a.status.replace("_", " ")}</Badge>
+                <div className="w-20 text-right text-sm font-semibold">R$ {a.valor.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
               </div>
             ))}
           </div>

@@ -30,8 +30,8 @@ function DemoAgendamentos() {
                 <TableCell>{a.cliente_nome}</TableCell>
                 <TableCell>{a.servico_nome}</TableCell>
                 <TableCell>{a.profissional_nome}</TableCell>
-                <TableCell>R$ {a.valor.toFixed(2)}</TableCell>
-                <TableCell><Badge variant={a.status === "concluido" ? "default" : a.status === "cancelado" ? "destructive" : "secondary"}>{a.status}</Badge></TableCell>
+                <TableCell>R$ {a.valor.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</TableCell>
+                <TableCell><Badge variant={a.status === "concluido" ? "default" : a.status === "cancelado" ? "destructive" : "secondary"}>{a.status === "concluido" ? "Concluído" : a.status}</Badge></TableCell>
               </TableRow>
             ))}
           </TableBody>
